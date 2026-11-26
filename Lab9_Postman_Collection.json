@@ -1,0 +1,177 @@
+{
+	"info": {
+		"_postman_id": "lab9-microservices-suite",
+		"name": "Lab 9 - Microservices (Customer & Order)",
+		"description": "Collection to test Customer Service (Port 8080, MongoDB) and Order Service (Port 8081, MySQL + RestClient)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Customer Service - Create Customer (Alice)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Alice Smith\",\n  \"email\": \"alice.smith@example.com\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/customers",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["customers"]
+				}
+			}
+		},
+		{
+			"name": "2. Customer Service - List All Customers",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/customers",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["customers"]
+				}
+			}
+		},
+		{
+			"name": "3. Customer Service - Get Customer by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/customers/{{customerId}}",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["customers", "{{customerId}}"]
+				}
+			}
+		},
+		{
+			"name": "4. Order Service - Create Order for Customer",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"customerId\": \"{{customerId}}\",\n  \"productName\": \"MacBook Pro M3\",\n  \"quantity\": 1,\n  \"price\": 1999.99\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8081/orders",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8081",
+					"path": ["orders"]
+				}
+			}
+		},
+		{
+			"name": "5. Order Service - Test 1-to-1 Constraint (Duplicate Order)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"customerId\": \"{{customerId}}\",\n  \"productName\": \"Second Laptop\",\n  \"quantity\": 1,\n  \"price\": 899.99\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8081/orders",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8081",
+					"path": ["orders"]
+				}
+			}
+		},
+		{
+			"name": "6. Order Service - Get Order by Order ID (Enriched via RestClient)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/orders/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8081",
+					"path": ["orders", "1"]
+				}
+			}
+		},
+		{
+			"name": "7. Order Service - What did customer order? (By Customer ID)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/orders/customer/{{customerId}}",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8081",
+					"path": ["orders", "customer", "{{customerId}}"]
+				}
+			}
+		},
+		{
+			"name": "8. Order Service - List All Orders",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/orders",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8081",
+					"path": ["orders"]
+				}
+			}
+		},
+		{
+			"name": "9. Order Service - Delete Order",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/orders/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8081",
+					"path": ["orders", "1"]
+				}
+			}
+		},
+		{
+			"name": "10. Customer Service - Delete Customer",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/customers/{{customerId}}",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["customers", "{{customerId}}"]
+				}
+			}
+		}
+	]
+}
